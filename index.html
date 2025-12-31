@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库管理 - 知识文件提交入库系统</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- 侧边栏 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span>知识管理系统</span>
+        <span class="sidebar-toggle" onclick="toggleSidebar()" title="收起菜单">
+          <svg width="12" height="12" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path d="M340.864 149.312a30.592 30.592 0 0 0 0 42.752L652.736 512 340.864 831.872a30.592 30.592 0 0 0 0 42.752 29.12 29.12 0 0 0 41.728 0L714.24 534.336a32 32 0 0 0 0-44.672L382.592 149.376a29.12 29.12 0 0 0-41.728 0z" fill="currentColor"/>
+          </svg>
+        </span>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="menu-item active" onclick="window.location.href='index.html'" style="cursor: pointer;">
+          <svg class="menu-icon" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path d="M853.333333 469.333333H234.666667V170.666667c0-8.533333 6.4-14.933333 14.933333-14.933334h469.333333c8.533333 0 14.933333 6.4 14.933334 14.933334v298.666666z m14.933334 384h-633.6c-8.533333 0-14.933333-6.4-14.933334-14.933333V512h633.6c8.533333 0 14.933333 6.4 14.933334 14.933333v324.266667c0 8.533333-6.4 14.933333-14.933334 14.933333z m-648.533334-64h597.333334v-277.333333H219.733333v277.333333z m633.6-384h-633.6c-8.533333 0-14.933333-6.4-14.933333-14.933333V170.666667c0-46.933333 38.4-85.333333 85.333333-85.333334h469.333334c46.933333 0 85.333333 38.4 85.333333 85.333334v298.666666c0 8.533333-6.4 14.933333-14.933334 14.933334z" fill="currentColor"/>
+          </svg>
+          <span>知识库</span>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- 主体容器 -->
+    <div class="main-container" id="mainContainer">
+      <!-- 顶部导航栏 -->
+      <nav class="navbar">
+        <div class="navbar-left">
+          <h2>知识库管理</h2>
+        </div>
+        <div class="navbar-right">
+          <span>欢迎您，管理员</span>
+          <button class="btn btn-text">退出登录</button>
+        </div>
+      </nav>
+
+      <!-- 内容区 -->
+      <main class="app-main">
+        <!-- 知识库卡片列表 -->
+        <div class="knowledge-grid" id="knowledgeGrid">
+          <!-- 知识库卡片将通过 JavaScript 动态生成 -->
+        </div>
+
+        <!-- 空状态 -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+          <div class="empty-icon">📚</div>
+          <div class="empty-text">暂无知识库，请联系管理员创建</div>
+        </div>
+
+        <!-- 分页器 -->
+        <div class="pagination" id="pagination">
+          <button class="pagination-item" disabled>上一页</button>
+          <div class="pagination-item active">1</div>
+          <div class="pagination-item">2</div>
+          <div class="pagination-item">3</div>
+          <button class="pagination-item">下一页</button>
+          <span class="pagination-total">共 24 个知识库</span>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="js/app.js"></script>
+  <script>
+    // 侧边栏展开/收起功能
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const mainContainer = document.getElementById('mainContainer');
+      const toggleBtn = document.querySelector('.sidebar-toggle');
+
+      sidebar.classList.toggle('collapsed');
+      mainContainer.classList.toggle('expanded');
+
+      // 切换按钮图标和标题
+      if (sidebar.classList.contains('collapsed')) {
+        // 收起状态 - 显示向左箭头
+        toggleBtn.innerHTML = `
+          <svg width="12" height="12" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path d="M683.136 149.376a29.12 29.12 0 0 1 41.728 0 30.592 30.592 0 0 1 0 42.752L413.264 512l311.872 331.872a30.592 30.592 0 0 1 0 42.752 29.12 29.12 0 0 1-41.728 0L309.76 534.336a32 32 0 0 1 0-44.672l373.376-373.376a29.12 29.12 0 0 1 0-0.024z" fill="currentColor"/>
+          </svg>
+        `;
+        toggleBtn.title = '展开菜单';
+      } else {
+        // 展开状态 - 显示向右箭头
+        toggleBtn.innerHTML = `
+          <svg width="12" height="12" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <path d="M340.864 149.312a30.592 30.592 0 0 0 0 42.752L652.736 512 340.864 831.872a30.592 30.592 0 0 0 0 42.752 29.12 29.12 0 0 0 41.728 0L714.24 534.336a32 32 0 0 0 0-44.672L382.592 149.376a29.12 29.12 0 0 0-41.728 0z" fill="currentColor"/>
+          </svg>
+        `;
+        toggleBtn.title = '收起菜单';
+      }
+    }
+
+    // 知识库卡片数据
+    const knowledgeBases = [
+      {
+        id: 1,
+        title: '人工智能技术知识库',
+        description: '包含机器学习、深度学习、自然语言处理等人工智能相关领域的知识文件，涵盖理论基础、算法原理、应用案例等内容。',
+        fileCount: 156,
+        cover: '🤖'
+      },
+      {
+        id: 2,
+        title: '产品设计与开发知识库',
+        description: '产品设计方法论、用户体验设计、交互设计规范、产品开发流程等相关知识文件。',
+        fileCount: 89,
+        cover: '🎨'
+      },
+      {
+        id: 3,
+        title: '前端开发技术知识库',
+        description: 'HTML、CSS、JavaScript、Vue.js、React等前端开发技术的最佳实践和案例分析。',
+        fileCount: 234,
+        cover: '💻'
+      },
+      {
+        id: 4,
+        title: '后端架构设计知识库',
+        description: '微服务架构、分布式系统、数据库设计、API设计等后端开发相关的知识文档。',
+        fileCount: 178,
+        cover: '⚙️'
+      },
+      {
+        id: 5,
+        title: '数据分析与挖掘知识库',
+        description: '数据分析方法、数据挖掘算法、可视化技术、数据仓库等相关知识内容。',
+        fileCount: 112,
+        cover: '📊'
+      },
+      {
+        id: 6,
+        title: '项目管理与协作知识库',
+        description: '敏捷开发、Scrum、项目管理工具、团队协作方法等项目管理相关知识。',
+        fileCount: 67,
+        cover: '📋'
+      }
+    ];
+
+    // 渲染知识库卡片
+    function renderKnowledgeCards() {
+      const grid = document.getElementById('knowledgeGrid');
+      const emptyState = document.getElementById('emptyState');
+
+      if (knowledgeBases.length === 0) {
+        grid.style.display = 'none';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      grid.style.display = 'grid';
+      emptyState.style.display = 'none';
+
+      grid.innerHTML = knowledgeBases.map(kb => `
+        <div class="knowledge-card" onclick="window.location.href='file-list.html?id=${kb.id}'">
+          <div class="card-cover">${kb.cover}</div>
+          <div class="card-body">
+            <h3 class="card-title">${kb.title}</h3>
+            <p class="card-description">${kb.description}</p>
+            <div class="card-stats">
+              <div class="stat-item">
+                <span class="stat-icon">📄</span>
+                <span class="stat-text">${kb.fileCount} 个文件</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-primary btn-small">查看详情</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 页面加载完成后渲染卡片
+    document.addEventListener('DOMContentLoaded', function() {
+      renderKnowledgeCards();
+    });
+  </script>
+</body>
+</html>
